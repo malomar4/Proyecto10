@@ -1,0 +1,15 @@
+{
+  "name": "Control 10 — Entrenamiento del suelo pélvico",
+  "short_name": "Control 10",
+  "description": "Entrenamiento masculino del suelo pélvico con temporizadores guiados.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d1a",
+  "theme_color": "#2ee87e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

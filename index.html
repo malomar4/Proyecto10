@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Control 10 — Entrenamiento del suelo pélvico</title>
+<meta name="description" content="Entrenamiento masculino del suelo pélvico con temporizadores guiados.">
+<meta name="theme-color" content="#2ee87e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Control 10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════ PANTALLA DE SEGURIDAD ══════════ -->
+<section id="screen-safety" class="overlay" hidden aria-labelledby="safety-title">
+  <div class="overlay-inner">
+    <div class="safety-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    </div>
+    <h1 id="safety-title">Antes de comenzar</h1>
+    <ul class="safety-list">
+      <li>Vacía la vejiga antes del entrenamiento.</li>
+      <li>Contrae los músculos que usarías para evitar expulsar gases o detener el flujo de orina.</li>
+      <li>No realices habitualmente el ejercicio mientras estás orinando.</li>
+      <li>Mantén relajados el abdomen, los glúteos y los muslos.</li>
+      <li>Respira normalmente y no aguantes la respiración.</li>
+      <li>Relaja completamente los músculos durante cada descanso.</li>
+      <li>La contracción debe ser firme, pero no máxima ni dolorosa.</li>
+      <li>Detén el ejercicio si sientes dolor, presión, dificultad para orinar o empeoramiento de síntomas.</li>
+      <li>Consulta con un médico o fisioterapeuta de suelo pélvico si tienes molestias o dudas.</li>
+    </ul>
+    <label class="check-row">
+      <input type="checkbox" id="safety-check">
+      <span>He leído y entiendo estas indicaciones.</span>
+    </label>
+    <button id="safety-accept" class="btn btn-primary btn-block" disabled>Comenzar</button>
+    <button id="safety-close" class="btn btn-ghost btn-block" hidden>Cerrar</button>
+    <p class="disclaimer">Esta aplicación es una herramienta de entrenamiento personal y no sustituye una evaluación médica.</p>
+  </div>
+</section>
+
+<!-- ══════════ PANTALLA DE NIVEL (LISTA DE EJERCICIOS) ══════════ -->
+<section id="screen-level" class="overlay" hidden aria-labelledby="lv-title">
+  <div class="overlay-inner">
+    <header class="lv-header">
+      <button id="lv-back" class="icon-btn" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h1 id="lv-title" class="lv-title">NIVEL 1</h1>
+    </header>
+    <div class="lv-progress-row">
+      <div class="progressbar lv-bar" aria-hidden="true"><div id="lv-bar" class="progressbar-fill"></div></div>
+      <span id="lv-count" class="lv-count"><b>0 / 7</b> completados</span>
+    </div>
+    <p id="lv-desc" class="lv-desc"></p>
+    <div id="exercise-list" class="exercise-list"></div>
+  </div>
+</section>
+
+<!-- ══════════ PANTALLA DE ENTRENAMIENTO ══════════ -->
+<section id="screen-training" class="overlay training" hidden aria-labelledby="tr-title">
+  <div class="overlay-inner training-inner">
+    <header class="tr-header">
+      <div class="hex hex-sm" aria-hidden="true"><span id="tr-level-num">1</span></div>
+      <div>
+        <h1 id="tr-title" class="tr-title">Nivel 1</h1>
+        <p id="tr-subtitle" class="tr-subtitle">Identificación y control</p>
+      </div>
+      <button id="tr-exit" class="icon-btn" aria-label="Terminar entrenamiento">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="tr-center">
+      <div id="tr-ring-wrap" class="ring-wrap phase-prepare">
+        <svg class="ring" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-bg" cx="130" cy="130" r="118"/>
+          <circle id="ring-fg" class="ring-fg" cx="130" cy="130" r="118"/>
+        </svg>
+        <div class="ring-content" role="timer" aria-live="polite">
+          <span id="tr-phase" class="tr-phase">PREPÁRATE</span>
+          <span id="tr-time" class="tr-time">5</span>
+          <span id="tr-hint" class="tr-hint">Colócate cómodo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tr-meta">
+      <span id="tr-rep" class="tr-rep">Repetición 0 de 7</span>
+      <span id="tr-segment" class="tr-segment" hidden></span>
+    </div>
+
+    <div class="progressbar" role="progressbar" aria-label="Progreso de la sesión" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tr-bar-wrap">
+      <div id="tr-bar" class="progressbar-fill"></div>
+    </div>
+    <p id="tr-remaining" class="tr-remaining">Quedan ~2 min</p>
+
+    <div class="tr-controls">
+      <button id="tr-restart" class="btn btn-secondary" aria-label="Reiniciar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Reiniciar
+      </button>
+      <button id="tr-pause" class="btn btn-primary btn-lg" aria-label="Pausar">Pausar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PANTALLA DE FINALIZACIÓN ══════════ -->
+<section id="screen-complete" class="overlay" hidden aria-labelledby="done-title">
+  <div class="overlay-inner complete-inner">
+    <div class="done-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h1 id="done-title">Entrenamiento completado</h1>
+    <p id="done-level" class="done-level">Nivel 1 — Identificación y control</p>
+    <div class="done-stats">
+      <div class="done-stat"><span id="done-duration" class="done-num">0:00</span><span class="done-label">Duración</span></div>
+      <div class="done-stat"><span id="done-reps" class="done-num">0</span><span class="done-label">Repeticiones</span></div>
+    </div>
+    <button id="done-save" class="btn btn-primary btn-block">Guardar y finalizar</button>
+    <button id="done-repeat" class="btn btn-secondary btn-block">Repetir nivel</button>
+    <button id="done-home" class="btn btn-ghost btn-block">Volver al inicio</button>
+  </div>
+</section>
+
+<!-- ══════════ DIÁLOGO DE CONFIRMACIÓN ══════════ -->
+<div id="confirm-backdrop" class="confirm-backdrop" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+    <p id="confirm-text">¿Seguro?</p>
+    <div class="confirm-actions">
+      <button id="confirm-no" class="btn btn-secondary">Cancelar</button>
+      <button id="confirm-yes" class="btn btn-danger">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTENIDO PRINCIPAL ══════════ -->
+<main id="app">
+
+  <!-- INICIO -->
+  <section id="tab-home" class="tab" aria-label="Inicio">
+    <header class="app-header">
+      <div class="brand">
+        <div class="hex hex-sm brand-hex" aria-hidden="true"><span>10</span></div>
+        <div>
+          <h1>Control 10</h1>
+          <p class="tagline">Entrenamiento masculino del suelo pélvico</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats-row" id="home-stats">
+      <div class="stat-card"><span class="stat-num" id="stat-streak">0</span><span class="stat-label">Racha (días)</span></div>
+      <div class="stat-card"><span class="stat-num" id="stat-sessions">0</span><span class="stat-label">Sesiones</span></div>
+      <div class="stat-card"><span class="stat-num stat-num-sm" id="stat-last">—</span><span class="stat-label">Última sesión</span></div>
+    </div>
+
+    <button id="btn-continue" class="continue-card" hidden>
+      <div class="continue-info">
+        <span class="continue-label">Continuar entrenamiento</span>
+        <span class="continue-level" id="continue-level">Nivel 1 — Identificación y control</span>
+      </div>
+      <span class="continue-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg>
+      </span>
+    </button>
+
+    <h2 class="section-title">Niveles</h2>
+    <div id="level-list" class="level-list"></div>
+  </section>
+
+  <!-- PROGRESO -->
+  <section id="tab-progress" class="tab" hidden aria-label="Progreso">
+    <header class="app-header"><h1>Progreso</h1></header>
+
+    <div class="stats-grid" id="prog-stats"></div>
+
+    <div class="card">
+      <div class="cal-header">
+        <button id="cal-prev" class="icon-btn" aria-label="Mes anterior">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h3 id="cal-title">Julio 2026</h3>
+        <button id="cal-next" class="icon-btn" aria-label="Mes siguiente">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div id="calendar" class="calendar" role="grid" aria-label="Días entrenados del mes"></div>
+    </div>
+
+    <div class="card">
+      <h3>Últimos 7 días</h3>
+      <div id="chart7" class="chart7" aria-label="Sesiones de los últimos siete días"></div>
+    </div>
+
+    <div class="card">
+      <h3>Sesiones por nivel</h3>
+      <div id="level-breakdown"></div>
+    </div>
+
+    <div class="card">
+      <h3>Sesiones recientes</h3>
+      <ul id="recent-list" class="recent-list"></ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="tab-settings" class="tab" hidden aria-label="Ajustes">
+    <header class="app-header"><h1>Ajustes</h1></header>
+
+    <div class="card settings-card">
+      <label class="setting-row">
+        <span class="setting-info"><span class="setting-name">Sonido</span><span class="setting-desc">Tono breve al cambiar de fase</span></span>
+        <span class="switch"><input type="checkbox" id="set-sound" role="switch"><span class="slider" aria-hidden="true"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-info"><span class="setting-name">Vibración</span><span class="setting-desc">Aviso táctil si el teléfono lo permite</span></span>
+        <span class="switch"><input type="checkbox" id="set-vibration" role="switch"><span class="slider" aria-hidden="true"></span></span>
+      </label>
+      <div class="setting-row">
+        <span class="setting-info"><span class="setting-name">Nivel recomendado</span><span class="setting-desc">Se destaca en la pantalla de inicio</span></span>
+        <select id="set-recommended" class="select" aria-label="Nivel recomendado"></select>
+      </div>
+    </div>
+
+    <div class="card settings-card">
+      <button id="btn-safety" class="setting-btn">
+        <span class="setting-name">Ver instrucciones de seguridad</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button id="btn-reset" class="setting-btn setting-btn-danger">
+        <span class="setting-name">Restablecer todo el progreso</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+      </button>
+    </div>
+
+    <p class="version">Control 10 · versión 1.0.0</p>
+    <p class="disclaimer">Herramienta de entrenamiento personal. No sustituye una evaluación médica.</p>
+  </section>
+</main>
+
+<!-- ══════════ NAVEGACIÓN INFERIOR ══════════ -->
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-btn active" data-tab="home" aria-current="page">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button class="nav-btn" data-tab="progress">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+    <span>Progreso</span>
+  </button>
+  <button class="nav-btn" data-tab="settings">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
